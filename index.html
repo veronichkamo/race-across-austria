@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2d">
+  <meta name="description" content="A road-trip English challenge across Austria.">
+  <title>Race Across Austria</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Race Across Austria home"><span class="brand-mark">RA</span><span>ROAD TRIP <b>ENGLISH</b></span></a>
+      <div class="top-meta"><span class="live-dot"></span> SOLO CHALLENGE <span class="divider">•</span> AUSTRIA</div>
+      <button class="restart small-restart" id="restartTop" type="button" title="Restart game">↻ <span>Restart</span></button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">10 CHECKPOINTS · ONE EPIC ROAD TRIP</p>
+        <h1>Race Across <span>Austria</span></h1>
+        <p class="intro">Build sharp sentences, make the right calls, and drive from Salzburg to Vienna.</p>
+        <div class="stats"><div><strong id="checkpointCount">01 <small>/ 10</small></strong><span>CHECKPOINT</span></div><div><strong id="scoreCount">000</strong><span>POINTS</span></div><div><strong id="distanceCount">0%</strong><span>ROUTE</span></div></div>
+      </div>
+      <div class="road-art" aria-label="Illustration of a car on an alpine road" role="img">
+        <div class="sun"></div><div class="mountain far"></div><div class="mountain near"></div><div class="road"><span class="road-dashes"></span></div>
+        <div class="city-tag start-tag">SALZBURG <i>START</i></div><div class="city-tag finish-tag">VIENNA <i>FINISH</i></div>
+        <div class="car" id="car"><span class="car-light"></span><span class="window"></span><span class="wheel wheel-a"></span><span class="wheel wheel-b"></span></div>
+        <span class="art-label">A 1 · THE ALPINE ROUTE</span>
+      </div>
+    </section>
+
+    <section class="race-layout">
+      <section class="mission card" aria-live="polite">
+        <div class="mission-head"><div><p class="eyebrow" id="checkpointLabel">CHECKPOINT 01 / 10</p><h2 id="taskTitle">Departure Board</h2></div><span class="type-pill" id="taskType">BUILD A SENTENCE</span></div>
+        <p class="prompt" id="taskPrompt"></p>
+        <div id="taskArea"></div>
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+        <div class="mission-actions"><button class="hint-button" id="hintButton" type="button">💡 Get a hint</button><button class="primary-button" id="submitButton" type="button">Check answer <span>→</span></button></div>
+      </section>
+      <aside class="route-card card">
+        <div class="route-head"><div><p class="eyebrow">THE ROUTE</p><h2>Salzburg → Vienna</h2></div><span class="route-icon">↗</span></div>
+        <div class="progress-track"><div id="progressFill"></div></div>
+        <ol class="stops" id="stops"></ol>
+        <div class="route-note"><span>✦</span><p><b>Road tip</b><br>Complete the checkpoint to move on. Full sentences earn full points.</p></div>
+      </aside>
+    </section>
+    <footer><span>RACE ACROSS AUSTRIA</span><span>NO GPS NEEDED · JUST GOOD ENGLISH</span><button id="restartBottom" type="button" class="text-button">Start over</button></footer>
+  </main>
+  <dialog id="finishDialog" class="finish-dialog"><div class="finish-icon">🏁</div><p class="eyebrow">ROUTE COMPLETE</p><h2>You made it to Vienna!</h2><p id="finishSummary"></p><button class="primary-button" id="playAgain" type="button">Race again <span>↻</span></button></dialog>
+</body>
+</html>
